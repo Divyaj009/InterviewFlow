@@ -12,6 +12,7 @@ const {
   findAvailableSlot,
   rescheduleAfterDelay,
   handleRoomUnavailable,
+  handleStudentWithdrawal,
 } = require("../services/schedulerService");
 
 const router = express.Router();
@@ -873,6 +874,26 @@ router.patch(
         success: false,
         message:
           error.message,
+      });
+    }
+  }
+);
+
+
+router.patch(
+  "/student/:studentId/withdraw",
+  async (req, res) => {
+    try {
+      const result =
+        await handleStudentWithdrawal(
+          req.params.studentId
+        );
+
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: error.message,
       });
     }
   }

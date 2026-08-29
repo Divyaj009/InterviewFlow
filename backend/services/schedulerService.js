@@ -1569,5 +1569,6 @@ module.exports = {
   rescheduleAfterDelay,
   handleRoomUnavailable,
   handlePanelUnavailable,
+  handleStudentWithdrawal,
   getUnscheduledInterviews,
 };

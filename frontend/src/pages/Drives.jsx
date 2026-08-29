@@ -120,7 +120,7 @@ function Drives() {
 
                   <strong>
                     {new Date(
-                      drive.date
+                      drive.startDate
                     ).toLocaleDateString("en-IN")}
                   </strong>
                 </div>

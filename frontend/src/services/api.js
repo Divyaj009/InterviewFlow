@@ -34,9 +34,9 @@ export const getShortlisted = (driveId) => {
 };
 
 export const autoScheduleDrive = (driveId) => {
-  return api.post("/schedule/auto-schedule-drive", {
-    driveId,
-  });
+  return api.post(
+    `/slots/auto-schedule-drive/${driveId}`
+  );
 };
 
 export const recordInterviewDelay = (slotId, actualEndTime) => {
@@ -53,19 +53,14 @@ export const recordDelay = (slotId, actualEndTime) => {
 
 export const studentWithdrawal =
   (studentId) =>
-    api.post(
-      "/schedule/student-withdrawal",
-      { studentId }
+    api.patch(
+      `/slots/student/${studentId}/withdraw`
     );
 
 export const panelUnavailable =
   (driveId, panelNumber) =>
-    api.post(
-      "/schedule/panel-unavailable",
-      {
-        driveId,
-        panelNumber,
-      }
+    api.patch(
+      `/slots/drive/${driveId}/panel/${panelNumber}/dropout`
     );
 
 export const roomUnavailable =
@@ -74,10 +69,9 @@ export const roomUnavailable =
     fromTime,
     toTime
   ) =>
-    api.post(
-      "/schedule/room-unavailable",
+    api.patch(
+      `/slots/room/${roomId}/unavailable`,
       {
-        roomId,
         fromTime,
         toTime,
       }
